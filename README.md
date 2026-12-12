@@ -40,6 +40,16 @@ powershell -ExecutionPolicy Bypass -File .\start-phone.ps1 -Port 8080
 脚本会自动打印本机地址和手机应访问的局域网地址（已过滤 VMware 等虚拟网卡），
 首次运行如弹出防火墙提示，请勾选「专用网络」并允许。窗口保持开启即为服务运行中，按 `Ctrl+C` 停止。
 
+### 方式 C：GitHub Pages（真离线可用，推荐手机长期使用）
+
+局域网 HTTP 属于非安全上下文，Service Worker 不会注册，断网后打不开。
+若要在手机上真正离线使用，把本目录部署到任意 HTTPS 静态托管即可，本项目已部署在：
+
+**https://vivy269.github.io/quiz-practice-site/**
+
+该仓库为公开仓库（免费账户的 GitHub Pages 只能发布公开仓库），包含 `.nojekyll`，
+避免 Jekyll 处理静态资源。更新代码后执行 `git push`，Pages 会自动重新构建。
+
 ### 方式 B：Python / Node（装了才可用）
 
 ```powershell
