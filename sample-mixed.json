@@ -1,0 +1,47 @@
+[
+  {
+    "type": "choice",
+    "stem": "在 HTML 中，用于定义超链接的标签是？",
+    "options": ["a 标签", "p 标签", "img 标签", "div 标签"],
+    "answer": "A",
+    "explanation": "超链接使用 a 标签的 href 属性指定目标地址。"
+  },
+  {
+    "type": "choice",
+    "stem": "HTTPS 协议默认使用的端口号是？",
+    "options": ["21", "80", "443", "8080"],
+    "answer": "C"
+  },
+  {
+    "type": "fill",
+    "stem": "浏览器中用于长期保存键值对数据的 API 是____。",
+    "blanks": [["localStorage", "local storage"]]
+  },
+  {
+    "type": "fill",
+    "stem": "软件测试的四个阶段依次是____、____、____和____。",
+    "blanks": [["单元测试"], ["集成测试"], ["系统测试"], ["验收测试"]]
+  },
+  {
+    "type": "fill",
+    "stem": "模块独立性由____和____两个指标衡量。",
+    "blanks": [["耦合"], ["内聚"]],
+    "explanation": "高内聚、低耦合是模块设计的目标。"
+  },
+  {
+    "type": "judgment",
+    "stem": "高内聚低耦合是提高模块独立性的设计原则。",
+    "answer": "正确"
+  },
+  {
+    "type": "judgment",
+    "stem": "软件测试可以证明软件没有任何错误。",
+    "answer": "错误",
+    "explanation": "测试只能发现错误，不能证明软件不存在错误。"
+  },
+  {
+    "type": "judgment",
+    "stem": "需求规格说明书一旦确定就完全不能再修改。",
+    "answer": "错误"
+  }
+]

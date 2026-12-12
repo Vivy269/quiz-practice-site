@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>题库练习 · 随机抽题</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark">Q</span>
+        <div class="brand-text">
+          <h1>题库练习</h1>
+          <p>导入题库 · 随机打乱 · 即时判分</p>
+        </div>
+      </div>
+      <div class="header-meta" id="header-meta">本地题库 · 空</div>
+    </header>
+
+    <p class="storage-warning hidden" id="storage-warning" role="alert"></p>
+
+    <main class="main">
+      <!-- ==================== 1. 题库设置 ==================== -->
+      <section id="view-setup" class="view">
+        <div class="resume-banner hidden" id="resume-banner">
+          <div class="resume-info">
+            <strong>有未完成的练习</strong>
+            <span id="resume-text"></span>
+          </div>
+          <div class="row gap wrap">
+            <button type="button" class="btn primary small" id="btn-resume">继续练习</button>
+            <button type="button" class="btn ghost small" id="btn-discard-progress">放弃记录</button>
+          </div>
+        </div>
+
+        <div class="grid-setup">
+          <div class="card">
+            <div class="card-head">
+              <h2>1. 导入题库</h2>
+              <span class="tag">文本 / 文件 / 图片 / Word</span>
+            </div>
+            <p class="muted">
+              粘贴题目文本、上传 JSON / CSV / Word 文件，或用图片识别提取题目。每道题需要包含题干、至少 2 个选项和一个正确答案。
+            </p>
+
+            <div class="preset-list">
+              <div class="preset-box">
+                <div class="preset-info">
+                  <span class="preset-tag">内置题库</span>
+                  <strong>《计算机网络练习题库》</strong>
+                  <p class="muted small">55 道单选题 + 24 道填空题 + 5 道判断题，共 84 道题</p>
+                </div>
+                <button type="button" class="btn primary small" id="btn-preset-network">载入题库</button>
+              </div>
+
+              <div class="preset-box">
+                <div class="preset-info">
+                  <span class="preset-tag">内置题库</span>
+                  <strong>《Linux 期末习题汇总》</strong>
+                  <p class="muted small">99 道单选题 + 86 道填空题，共 185 道题</p>
+                </div>
+                <button type="button" class="btn primary small" id="btn-preset-linux">载入题库</button>
+              </div>
+
+              <div class="preset-box">
+                <div class="preset-info">
+                  <span class="preset-tag">内置题库</span>
+                  <strong>《数据库复习题》</strong>
+                  <p class="muted small">92 道单选题 + 72 道填空题，共 164 道题（已去重并补齐答案）</p>
+                </div>
+                <button type="button" class="btn primary small" id="btn-preset-db">载入题库</button>
+              </div>
+
+              <div class="preset-box">
+                <div class="preset-info">
+                  <span class="preset-tag">内置题库</span>
+                  <strong>《操作系统练习题》</strong>
+                  <p class="muted small">117 道单选题（多份题源去重，共用选项题已拆分为独立单选）</p>
+                </div>
+                <button type="button" class="btn primary small" id="btn-preset-os">载入题库</button>
+              </div>
+
+              <div class="preset-box">
+                <div class="preset-info">
+                  <span class="preset-tag">内置题库</span>
+                  <strong>《算法设计与分析习题题库》</strong>
+                  <p class="muted small">25 道选择题 + 10 道程序填空题，共 35 道题</p>
+                </div>
+                <button type="button" class="btn primary small" id="btn-preset-algo">载入题库</button>
+              </div>
+            </div>
+
+            <div class="recognize-head">
+              <h3>智能识别</h3>
+              <span class="muted small">OCR 与 Word 解析均在本地运行，无需联网</span>
+            </div>
+            <div class="recognize-grid">
+              <div class="recognize-tile" id="image-drop">
+                <div class="tile-title">
+                  <span class="tile-badge">OCR</span>
+                  <strong>图片识别</strong>
+                  <span class="local-tag">本地 · 离线</span>
+                </div>
+                <p class="muted small">上传题目截图，使用本地 OCR 引擎提取题干、选项与答案，结果填入下方文本框供核对。</p>
+                <div class="row wrap gap">
+                  <label class="btn ghost small file-btn">
+                    选择题目图片
+                    <input type="file" id="image-input" accept="image/*" />
+                  </label>
+                  <span class="file-name" id="image-name">JPG / PNG / WEBP，可拖拽到此处</span>
+                </div>
+                <div class="ocr-status hidden" id="ocr-status" aria-live="polite">
+                  <div class="ocr-track"><div class="ocr-bar" id="ocr-bar"></div></div>
+                  <span id="ocr-status-text">准备中…</span>
+                </div>
+              </div>
+
+              <div class="recognize-tile" id="file-drop">
+                <div class="tile-title">
+                  <span class="tile-badge">FILE</span>
+                  <strong>文件识别</strong>
+                  <span class="local-tag">本地解析</span>
+                </div>
+                <p class="muted small">支持 JSON / CSV / TSV / TXT / MD / DOCX；文本文件自动识别 UTF-8 / GBK / UTF-16 编码，Word 在本地解析。</p>
+                <div class="row wrap gap">
+                  <label class="btn ghost small file-btn">
+                    选择题库文件
+                    <input type="file" id="file-input" accept=".json,.csv,.tsv,.txt,.md,.docx,.doc,application/json,text/csv,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" />
+                  </label>
+                  <span class="file-name" id="file-name">未选择文件，可拖拽到此处</span>
+                </div>
+              </div>
+            </div>
+
+            <label class="sr-only" for="paste-input">题库文本</label>
+            <textarea id="paste-input" spellcheck="false" placeholder="示例：&#10;1. 在 HTML 中，用于定义超链接的标签是？&#10;A. a 标签&#10;B. p 标签&#10;C. img 标签&#10;D. div 标签&#10;答案：A&#10;&#10;2. ..."></textarea>
+
+            <div class="row wrap gap upload-row">
+              <button type="button" class="btn ghost" id="btn-sample">载入示例（20 题）</button>
+              <button type="button" class="btn ghost" id="btn-clear-bank">清空题库</button>
+              <span class="muted small">也可以直接把题目粘贴到上方文本框</span>
+            </div>
+
+            <div class="row gap wrap">
+              <button type="button" class="btn primary" id="btn-import">校验并导入</button>
+              <span class="muted small">导入会替换当前题库</span>
+            </div>
+
+            <div id="import-messages" class="messages" aria-live="polite"></div>
+
+            <details class="format-help">
+              <summary>查看格式说明与识别说明</summary>
+              <div class="format-body">
+                <h3>文本格式</h3>
+                <pre>1. 在 HTML 中，用于定义超链接的标签是？
+A. a 标签
+B. p 标签
+C. img 标签
+D. div 标签
+答案：A
+
+2. HTTPS 的默认端口是？
+A. 21
+B. 80
+C. 443
+D. 8080
+答案：C</pre>
+                <p class="muted small">
+                  答案行支持「答案：A」「正确答案：A」「Answer: A」；答案值支持选项字母、从 1 开始的序号或选项原文。
+                  也可以每行一题：<code>题干|选项A|选项B|选项C|选项D|答案</code>。
+                </p>
+
+                <h3>JSON 格式</h3>
+                <pre>[
+  {
+    "question": "在 HTML 中，用于定义超链接的标签是？",
+    "options": ["a 标签", "p 标签", "img 标签", "div 标签"],
+    "answer": "A"
+  },
+  {
+    "stem": "HTTPS 的默认端口是？",
+    "options": ["21", "80", "443", "8080"],
+    "answerIndex": 2
+  }
+]</pre>
+                <p class="muted small">
+                  顶层可以是数组，也可以是 <code>{ "questions": [ ... ] }</code>。
+                  <code>answerIndex</code> 为从 0 开始的索引；<code>answer</code> 支持字母、序号或选项原文。
+                </p>
+
+                <h3>CSV 格式</h3>
+                <pre>question,option1,option2,option3,option4,answer
+"在 HTML 中，用于定义超链接的标签是？","a 标签","p 标签","img 标签","div 标签","A"</pre>
+                <p class="muted small">
+                  表头支持 <code>question/题干/题目</code>、<code>option1.../选项A.../A,B,C,D</code>、<code>answer/答案</code>；
+                  序号答案从 1 开始。没有可识别表头时，按「题干、选项…、答案」的列顺序解析。
+                </p>
+
+                <h3>三类题型与填空题规则</h3>
+                <pre>【选择题】
+1. HTTPS 默认端口是？
+A. 21
+B. 80
+C. 443
+D. 8080
+答案：C
+
+【填空题】
+1. 软件测试的四个阶段依次是____、____、____和____。
+答案：单元测试||集成测试||系统测试||验收测试
+
+【判断题】
+1. 软件测试可以证明软件没有错误。（×）</pre>
+                <p class="muted small">
+                  文本建议用「【选择题】/【填空题】/【判断题】」分节；不分节但有选项的题目按选择题读取，没有选项又无法确定题型时会提示校验错误。<br />
+                  多空填空用 <code>答案：A||B</code> 按空分隔（<code>||</code>），单个空的多种写法用 <code>/</code> 或 <code>|</code> 分隔；
+                  题干空位请用 <code>____</code> 或 <code>{}</code> 标记，导入时会校验空位数量与答案组数是否一致。
+                  多空判定忽略填写顺序，答案会按空做一一匹配；比对忽略首尾空格、大小写与全半角差异。
+                </p>
+
+                <h3>JSON / CSV 题型字段</h3>
+                <pre>{
+  "type": "choice",     // choice / fill / judgment（也可写 选择题/填空题/判断题）
+  "stem": "题干",
+  "options": ["选项A", "选项B"],
+  "answer": "A",
+  "explanation": "可选解析"
+}
+
+{
+  "type": "fill",
+  "stem": "……____……____……",
+  "blanks": [["答案1", "答案1的其他写法"], ["答案2"]]
+}
+
+{
+  "type": "judgment",
+  "stem": "判断题题干",
+  "answer": "正确"   // 正确/错误、对/错、√/×、true/false
+}</pre>
+                <p class="muted small">
+                  CSV 支持 <code>type, stem, options, answer, blanks, explanation</code> 列，选项可写 JSON 数组或
+                  <code>选项A|选项B</code>；<code>blanks</code> 可写 JSON 数组或 <code>A||B</code>；也可用
+                  <code>blank1, blank2...</code> 多列表示各空答案。
+                  无法识别题型时不会静默归类，会作为校验错误提示；旧题库没有 type 但含选项的按选择题读取，两个“正确/错误”判断项按判断题读取。
+                </p>
+
+                <h3>图片 / 文件 / Word 识别说明</h3>
+                <p class="muted small">
+                  文件识别在本地完成，自动判断 JSON / CSV / TSV / TXT 格式并尝试 UTF-8、GBK、UTF-16 编码。
+                  Word 文档（.docx）使用本地 mammoth.js 解析后填入下方文本框，请核对再导入；旧版 .doc 无法在浏览器可靠解析，请另存为 .docx 或 .txt。
+                  图片识别使用本地 OCR 引擎（Tesseract.js + 中文语言包，全部随页面打包），首次识别只需加载本地文件，无需联网；
+                  识别结果会整理成上面的文本格式，题干末尾的「（D）」「（√）」等答案标记也会被自动识别。
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>2. 开始练习</h2>
+              <span class="tag" id="bank-count-tag">0 题</span>
+            </div>
+
+            <div id="bank-summary" class="bank-summary"></div>
+
+            <div class="scope-box">
+              <span class="mode-label">练习范围（默认只练单一题型）</span>
+              <div class="scope-grid" role="radiogroup" aria-label="练习范围">
+                <label class="scope-item">
+                  <input type="radio" name="practice-scope" value="choice" checked />
+                  <span><strong>选择题</strong><em id="scope-choice-count">0 题</em></span>
+                </label>
+                <label class="scope-item">
+                  <input type="radio" name="practice-scope" value="fill" />
+                  <span><strong>填空题</strong><em id="scope-fill-count">0 题</em></span>
+                </label>
+                <label class="scope-item">
+                  <input type="radio" name="practice-scope" value="judgment" />
+                  <span><strong>判断题</strong><em id="scope-judgment-count">0 题</em></span>
+                </label>
+                <label class="scope-item">
+                  <input type="radio" name="practice-scope" value="all" />
+                  <span><strong>整套（综合）</strong><em id="scope-all-count">0 题</em></span>
+                </label>
+              </div>
+              <p class="muted small" id="scope-hint">已选：选择题。只会加载选择题，统计、错题和记录按题型独立。</p>
+            </div>
+
+            <div class="mode-box">
+              <span class="mode-label">作答模式</span>
+              <div class="segmented" role="radiogroup" aria-label="作答模式">
+                <label class="seg-item">
+                  <input type="radio" name="answer-mode" value="whole" checked />
+                  <span>整卷模式</span>
+                </label>
+                <label class="seg-item">
+                  <input type="radio" name="answer-mode" value="instant" />
+                  <span>做一题判一题</span>
+                </label>
+              </div>
+              <p class="muted small" id="mode-hint">整卷模式：全部作答后统一提交，再查看结果与错题回顾。</p>
+              <p class="muted small mode-lock-hint">练习开始后作答模式锁定；如需切换，请先退出练习（当前作答不会保留）。</p>
+            </div>
+
+            <label class="switch-row" for="toggle-fixed">
+              <input type="checkbox" id="toggle-fixed" />
+              <span class="switch" aria-hidden="true"></span>
+              <span class="switch-text">
+                <strong>固定顺序</strong>
+                <em>开启后题目与选项保持题库原顺序，不再随机打乱</em>
+              </span>
+            </label>
+
+            <button type="button" class="btn primary block" id="btn-start">开始练习</button>
+            <p class="muted small">
+              每次开始都会重新随机题目与选项顺序；题库自动保存在本机浏览器（localStorage）。
+            </p>
+          </div>
+        </div>
+
+        <div class="library-grid">
+          <div class="card library-card">
+            <div class="card-head">
+              <h2>错题本</h2>
+              <span class="tag" id="wrongbook-count">0 题</span>
+            </div>
+            <p class="muted small" id="wrongbook-summary">答错的题目会自动收录到这里，可筛选、重做或移除。</p>
+            <div class="row gap wrap">
+              <button type="button" class="btn ghost small" id="btn-open-wrongbook">查看错题本</button>
+              <button type="button" class="btn primary small" id="btn-redo-wrongbook">重做错题</button>
+              <button type="button" class="btn ghost small" id="btn-clear-wrongbook">清空</button>
+            </div>
+          </div>
+
+          <div class="card library-card">
+            <div class="card-head">
+              <h2>练习记录</h2>
+              <span class="tag" id="records-count">0 条</span>
+            </div>
+            <p class="muted small" id="records-summary">每次提交或完成练习都会保存一条记录。</p>
+            <div class="row gap wrap">
+              <button type="button" class="btn ghost small" id="btn-open-records">查看记录</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. 答题 ==================== -->
+      <section id="view-quiz" class="view hidden">
+        <div class="card quiz-top">
+          <div class="quiz-top-row">
+            <div>
+              <span class="eyebrow" id="quiz-mode-label">随机练习</span>
+              <strong id="quiz-progress-text">第 1 / 1 题</strong>
+            </div>
+            <div class="row gap">
+              <span class="pill hidden" id="quiz-stats">答对 0 · 答错 0</span>
+              <span class="pill" id="quiz-answered">已答 0 / 0</span>
+              <button type="button" class="btn ghost small" id="btn-quit">退出</button>
+            </div>
+          </div>
+          <div class="progress" aria-hidden="true"><div class="progress-bar" id="quiz-progress-bar"></div></div>
+        </div>
+
+        <div class="quiz-layout">
+          <div class="card question-card">
+            <div class="q-index" id="q-index">第 1 题 <span class="type-badge" id="q-type">选择题</span></div>
+            <h2 class="q-stem" id="q-stem"></h2>
+            <div class="options" id="q-options" role="radiogroup" aria-label="选项"></div>
+            <div class="feedback hidden" id="q-feedback" aria-live="polite"></div>
+            <p class="notice hidden" id="quiz-notice" role="alert"></p>
+            <div class="q-nav">
+              <button type="button" class="btn ghost" id="btn-prev">上一题</button>
+              <button type="button" class="btn ghost" id="btn-next">下一题</button>
+              <button type="button" class="btn primary hidden" id="btn-judge">提交本题</button>
+              <button type="button" class="btn primary hidden" id="btn-finish">完成练习</button>
+              <button type="button" class="btn primary" id="btn-submit">提交并查看结果</button>
+            </div>
+            <p class="muted small keyboard-hint" id="keyboard-hint">快捷键：数字 1-9 或字母 A-H 选择选项，← → 切换题目</p>
+          </div>
+
+          <aside class="card sheet">
+            <div class="card-head">
+              <h3>答题卡</h3>
+              <span class="muted small">点击题号跳转</span>
+            </div>
+            <div class="sheet-grid" id="sheet-grid"></div>
+            <div class="legend">
+              <span><i class="dot answered"></i>已答</span>
+              <span><i class="dot current"></i>当前</span>
+              <span><i class="dot judged-right"></i>答对</span>
+              <span><i class="dot judged-wrong"></i>答错</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== 3. 结果 ==================== -->
+      <section id="view-result" class="view hidden">
+        <div class="card result-hero">
+          <div class="score-ring" id="score-ring"><span id="score-value">0%</span></div>
+          <div class="result-info">
+            <h2 id="result-title">练习完成</h2>
+            <p class="muted" id="result-desc"></p>
+            <p class="muted small" id="result-composition"></p>
+            <div class="stat-row" id="result-stats"></div>
+            <div class="row gap wrap">
+              <button type="button" class="btn primary" id="btn-restart">重新开始（重新随机）</button>
+              <button type="button" class="btn ghost" id="btn-open-wrongbook-result">查看错题本</button>
+              <button type="button" class="btn ghost" id="btn-back">返回题库</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>错题回顾</h2>
+            <label class="check-inline">
+              <input type="checkbox" id="toggle-wrong-only" />
+              只看错题
+            </label>
+          </div>
+          <div id="review-list" class="review-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. 错题本 ==================== -->
+      <section id="view-wrongbook" class="view hidden">
+        <div class="card">
+          <div class="card-head">
+            <h2>错题本</h2>
+            <button type="button" class="btn ghost small" id="btn-wrongbook-back">返回题库</button>
+          </div>
+          <p class="muted small" id="wrongbook-tip">
+            答错的题目会自动收录（含整卷提交与逐题判定）；重做时不会自动删除，答对后可手动移除。
+          </p>
+
+          <div class="toolbar">
+            <label class="toolbar-field">
+              <span>题型</span>
+              <select id="wrongbook-type">
+                <option value="">全部题型</option>
+                <option value="choice">选择题</option>
+                <option value="fill">填空题</option>
+                <option value="judgment">判断题</option>
+              </select>
+            </label>
+            <label class="toolbar-field">
+              <span>来源</span>
+              <select id="wrongbook-filter"><option value="">全部题库</option></select>
+            </label>
+            <label class="toolbar-field">
+              <span>排序</span>
+              <select id="wrongbook-sort">
+                <option value="recent">最近答错优先</option>
+                <option value="oldest">最早答错优先</option>
+                <option value="count">错误次数优先</option>
+              </select>
+            </label>
+            <button type="button" class="btn primary small" id="btn-redo-wrongbook-filtered">重做当前筛选</button>
+            <button type="button" class="btn ghost small" id="btn-clear-wrongbook-page">清空错题本</button>
+          </div>
+
+          <div id="wrongbook-list" class="wrongbook-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. 练习记录 ==================== -->
+      <section id="view-records" class="view hidden">
+        <div class="card">
+          <div class="card-head">
+            <h2>练习记录</h2>
+            <button type="button" class="btn ghost small" id="btn-records-back">返回题库</button>
+          </div>
+          <div class="toolbar">
+            <label class="toolbar-field">
+              <span>入口</span>
+              <select id="records-scope">
+                <option value="">全部入口</option>
+                <option value="choice">选择题</option>
+                <option value="fill">填空题</option>
+                <option value="judgment">判断题</option>
+                <option value="all">整套（综合）</option>
+                <option value="mixed">混合（错题重做）</option>
+              </select>
+            </label>
+            <span class="muted small" id="records-tip">最多保留最近 30 条记录，仅保存在本机浏览器。</span>
+            <button type="button" class="btn ghost small" id="btn-clear-records">清空记录</button>
+          </div>
+          <div id="records-list" class="records-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      纯前端实现 · 数据只保存在本机浏览器 · 图片 OCR、Word 解析与文件识别均在本地运行
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal hidden" id="quit-modal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="quit-title">
+      <h3 id="quit-title">退出练习</h3>
+      <p class="muted small">可以保存当前进度，下次打开页面继续作答；已判定的错题与已保存的记录不受影响。</p>
+      <div class="row gap wrap">
+        <button type="button" class="btn primary small" id="btn-quit-save">保存并退出</button>
+        <button type="button" class="btn ghost small" id="btn-quit-discard">不保存退出</button>
+        <button type="button" class="btn ghost small" id="btn-quit-cancel">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/mammoth/mammoth.browser.min.js"></script>
+  <script src="bank-network.js"></script>
+  <script src="bank-linux.js"></script>
+  <script src="bank-database.js"></script>
+  <script src="bank-os.js"></script>
+  <script src="bank-algorithms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

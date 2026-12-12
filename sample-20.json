@@ -1,0 +1,102 @@
+[
+  {
+    "question": "在 HTML 中，用于定义超链接的标签是？",
+    "options": ["a 标签", "p 标签", "img 标签", "div 标签"],
+    "answer": "A"
+  },
+  {
+    "question": "下面哪个 CSS 属性用于设置文字大小？",
+    "options": ["font-weight", "font-size", "line-height", "text-align"],
+    "answer": "B"
+  },
+  {
+    "question": "JavaScript 中，用于声明块级作用域变量的关键字是？",
+    "options": ["var", "let", "function", "class"],
+    "answer": "B"
+  },
+  {
+    "question": "浏览器中用于长期保存键值对数据（不随会话结束清除）的 API 是？",
+    "options": ["sessionStorage", "localStorage", "fetch", "History"],
+    "answer": "B"
+  },
+  {
+    "question": "HTTP 状态码 404 通常表示？",
+    "options": ["请求成功", "服务器内部错误", "请求的资源不存在", "需要身份认证"],
+    "answer": "C"
+  },
+  {
+    "question": "以下哪一项不是 JavaScript 的基本数据类型？",
+    "options": ["string", "number", "boolean", "Array"],
+    "answer": "D"
+  },
+  {
+    "question": "HTML5 中用于绘制 2D 图形的元素是？",
+    "options": ["<svg2d>", "<canvas>", "<draw>", "<graphics>"],
+    "answer": "B"
+  },
+  {
+    "question": "在默认盒模型（content-box）下，CSS 的 width 属性指的是？",
+    "options": ["内容区宽度", "内容区 + padding 的宽度", "内容区 + padding + border 的宽度", "元素占位的总宽度"],
+    "answer": "A"
+  },
+  {
+    "question": "JSON 中的键名必须使用什么包裹？",
+    "options": ["单引号", "双引号", "反引号", "不需要包裹"],
+    "answer": "B"
+  },
+  {
+    "question": "将 JSON 字符串解析为 JavaScript 对象，应使用哪个方法？",
+    "options": ["JSON.stringify()", "JSON.parse()", "Object.assign()", "parseInt()"],
+    "answer": "B"
+  },
+  {
+    "question": "在 DOM 中查找第一个匹配 CSS 选择器的元素，应使用？",
+    "options": ["getElementById()", "getElementsByTagName()", "querySelector()", "querySelectorAll()"],
+    "answer": "C"
+  },
+  {
+    "question": "DOM 事件冒泡的传播方向是？",
+    "options": ["从 window 向目标元素传播", "从目标元素向祖先元素传播", "只在同级元素之间传播", "随机方向传播"],
+    "answer": "B"
+  },
+  {
+    "question": "下列哪个是 HTML5 的语义化标签？",
+    "options": ["<article>", "<font>", "<center>", "<marquee>"],
+    "answer": "A"
+  },
+  {
+    "question": "CSS 中实现响应式布局最常用的规则是？",
+    "options": ["@media", "@import", "@keyframes", "@font-face"],
+    "answer": "A"
+  },
+  {
+    "question": "按常见二进制换算，1 KB 等于多少字节？",
+    "options": ["1000", "1024", "512", "2048"],
+    "answer": "B"
+  },
+  {
+    "question": "HTTPS 协议默认使用的端口号是？",
+    "options": ["21", "80", "443", "8080"],
+    "answer": "C"
+  },
+  {
+    "question": "关于 localStorage，下列说法正确的是？",
+    "options": ["关闭浏览器后数据立即清除", "存储容量通常为 5MB 左右", "只能存储数字类型", "必须联网才能读写"],
+    "answer": "B"
+  },
+  {
+    "question": "CSS 选择器 #main 表示？",
+    "options": ["class 为 main 的元素", "id 为 main 的元素", "标签名为 main 的元素", "main 的子元素"],
+    "answer": "B"
+  },
+  {
+    "question": "在事件处理函数中阻止表单默认提交行为，应调用？",
+    "options": ["event.stopPropagation()", "event.preventDefault()", "return true", "window.close()"],
+    "answer": "B"
+  },
+  {
+    "question": "Git 中用于查看工作区与暂存区状态的命令是？",
+    "options": ["git log", "git status", "git add .", "git push"],
+    "answer": "B"
+  }
+]
