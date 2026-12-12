@@ -1,5 +1,5 @@
 /* 题库练习 · 离线缓存（可选 PWA 增强，不依赖 CDN） */
-var CACHE_NAME = 'quiz-practice-v9';
+var CACHE_NAME = 'quiz-practice-v10';
 var CORE_ASSETS = [
   './',
   './index.html',
@@ -49,7 +49,7 @@ self.addEventListener('fetch', function (event) {
   if (isDocument) {
     // 页面与脚本优先取最新版本，断网时回退缓存，避免更新后仍看到旧页面
     event.respondWith(
-      fetch(request).then(function (response) {
+      fetch(request, { cache: 'no-store' }).then(function (response) {
         if (response && response.status === 200) {
           var copy = response.clone();
           caches.open(CACHE_NAME).then(function (cache) {
