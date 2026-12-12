@@ -661,6 +661,9 @@
               ? '每个空从对应选项池中选择。'
               : '填空题按空匹配，填写顺序不限。') + '</span>' : '') +
         '</div>' +
+        (entry.explanation
+          ? '<div class="wrong-explain"><span class="explain-label">解析</span>' + esc(entry.explanation) + '</div>'
+          : '') +
         '<div class="wrong-actions">' +
           '<button type="button" class="btn ghost small" data-redo="' + entry.id + '">重做本题</button>' +
           '<button type="button" class="btn ghost small" data-remove="' + entry.id + '">移除</button>' +
@@ -2888,6 +2891,9 @@
         typeLabel(questionType(question)) + '</span>' + badge + '</div>' +
         '<h3 class="review-stem">' + esc(question.stem) + '</h3>' +
         bodyHtml +
+        (!isCorrect && question.explanation
+          ? '<div class="review-explain"><span class="explain-label">解析</span>' + esc(question.explanation) + '</div>'
+          : '') +
         '</article>';
     });
 

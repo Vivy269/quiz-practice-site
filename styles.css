@@ -1478,6 +1478,34 @@ textarea:focus {
   font-weight: 600;
 }
 
+.wrong-explain,
+.review-explain {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--brand);
+  border-radius: 0 8px 8px 0;
+  background: #f5f6fd;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  word-break: break-word;
+}
+
+.review-explain {
+  margin-top: 10px;
+}
+
+.explain-label {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(79, 70, 229, 0.12);
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .wrong-actions {
   display: flex;
   gap: 8px;
