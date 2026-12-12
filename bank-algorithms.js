@@ -13,7 +13,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "O(1)",
                         "(n)"
                     ],
-        "answerIndex":  1
+        "answerIndex":  1,
+        "explanation":  "多项式中 n³ 增长最快，100n² 与常数 1 在 n 增大时可忽略，按大 O 记号只保留最高阶项，故为 O(n³)。"
     },
     {
         "type":  "choice",
@@ -24,7 +25,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "O(1)",
                         "(n)"
                     ],
-        "answerIndex":  1
+        "answerIndex":  1,
+        "explanation":  "最高阶项是 5n³，O 记号忽略常数系数和低阶项，因此 T(n)=5n³+100n² 可表示为 O(n³)。"
     },
     {
         "type":  "choice",
@@ -35,7 +37,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "O(1)",
                         "(n)"
                     ],
-        "answerIndex":  1
+        "answerIndex":  1,
+        "explanation":  "n³ 是增长最快的项，低阶项 100n² 和常数 1 不影响渐近上界，所以 T(n)=O(n³)。"
     },
     {
         "type":  "choice",
@@ -46,7 +49,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "0111101",
                         "0110101"
                     ],
-        "answerIndex":  3
+        "answerIndex":  3,
+        "explanation":  "按频数由小到大合并：d、e 得 17，c、b 得 25，二者得 42 后与 a 合成根，得 a=0、c=110、e=101，故 ace=0110101。"
     },
     {
         "type":  "choice",
@@ -57,7 +61,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "(1)(3)(4)",
                         "(1)(2)(3)(4)"
                     ],
-        "answerIndex":  3
+        "answerIndex":  3,
+        "explanation":  "算法应具备输入、输出、确定性、有限性（以及可行性），题干列出的四条都是算法的基本性质，故选 (1)(2)(3)(4)。"
     },
     {
         "type":  "choice",
@@ -68,7 +73,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "贪心选择性质",
                         "定义最优解"
                     ],
-        "answerIndex":  2
+        "answerIndex":  2,
+        "explanation":  "贪心算法的两个基本要素是贪心选择性质和最优子结构，四个选项中只有“贪心选择性质”符合。"
     },
     {
         "type":  "choice",
@@ -79,7 +85,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "3，2，5，6，8",
                         "2，3，6，5，8"
                     ],
-        "answerIndex":  2
+        "answerIndex":  2,
+        "explanation":  "以 5 为枢轴，右端先找到 3 移到首位，左端再找到 6 移到空位，最后枢轴 5 归位，得到 3,2,5,6,8。"
     },
     {
         "type":  "choice",
@@ -90,7 +97,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "x\u003ea[n/2]",
                         "x\u003e=a[n/2]"
                     ],
-        "answerIndex":  0
+        "answerIndex":  0,
+        "explanation":  "若 x\u003ca[n/2]，目标只可能出现在左半部，因此继续在左半部二分查找；相等时则已找到。"
     },
     {
         "type":  "choice",
@@ -101,7 +109,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "2n²",
                         "3n log n"
                     ],
-        "answerIndex":  2
+        "answerIndex":  2,
+        "explanation":  "各函数增长阶为 log n \u003c n \u003c n log n \u003c n²，其中 2n² 阶最高，所以输入规模增大时增长最快。"
     },
     {
         "type":  "choice",
@@ -113,7 +122,7 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "一个算法，它是满足 5 个特性的程序，这 5 个特性是：有限性、确定性、可行性、有 0 个或多个输入且有 1 个或多个输出"
                     ],
         "answerIndex":  1,
-        "explanation":  "注：本题参考答案存疑，建议人工复核后再使用。"
+        "explanation":  "教材把算法定义为有穷规则的集合，它规定了解决特定类型问题的运算序列，B 完整表述了这一定义；A 缺少“有穷规则”，D 将算法与程序混同。"
     },
     {
         "type":  "choice",
@@ -124,7 +133,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "4",
                         "5"
                     ],
-        "answerIndex":  2
+        "answerIndex":  2,
+        "explanation":  "按结束时间贪心选择：先选 8:00-9:30，再选 12:00-13:00、13:30-13:45、14:00-14:40，共 4 个，其他选法不超过 4 个。"
     },
     {
         "type":  "choice",
@@ -135,7 +145,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "25",
                         "26"
                     ],
-        "answerIndex":  2
+        "answerIndex":  2,
+        "explanation":  "选第 2、3、5 件物品，体积 10+2+8=20，价值 10+6+9=25；枚举其他可行组合，总价值都不超过 25。"
     },
     {
         "type":  "choice",
@@ -146,7 +157,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "nlog n",
                         "10nlog n"
                     ],
-        "answerIndex":  1
+        "answerIndex":  1,
+        "explanation":  "32^n 是指数阶，增长远快于多项式项 10nlog n，因此整个表达式的渐近阶由 32^n 决定。"
     },
     {
         "type":  "choice",
@@ -157,7 +169,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "最优化原理和后效性",
                         "最优化原理和无后效性"
                     ],
-        "answerIndex":  3
+        "answerIndex":  3,
+        "explanation":  "动态规划要求问题具有最优化原理（最优子结构），且状态转移满足无后效性，二者必须同时具备。"
     },
     {
         "type":  "choice",
@@ -168,7 +181,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "确定性、有穷性和稳定性",
                         "易读性、稳定性和安全性"
                     ],
-        "answerIndex":  1
+        "answerIndex":  1,
+        "explanation":  "算法的五个特性是输入、输出、可行性、确定性和有穷性；题干已给出输入、输出，其余三项即选项 B。"
     },
     {
         "type":  "choice",
@@ -179,7 +193,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "归并排序",
                         "0/1 背包问题"
                     ],
-        "answerIndex":  3
+        "answerIndex":  3,
+        "explanation":  "0/1 背包的物品不可分割，选与不选会耦合背包容量，难以独立分解成子问题，因此一般不用分治法求解。"
     },
     {
         "type":  "choice",
@@ -190,7 +205,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "迭代算法",
                         "动态规划算法"
                     ],
-        "answerIndex":  1
+        "answerIndex":  1,
+        "explanation":  "直接或间接调用自身的算法称为递归算法，它把原问题转化为规模更小的同类子问题来求解。"
     },
     {
         "type":  "choice",
@@ -201,7 +217,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "动态规划",
                         "穷举"
                     ],
-        "answerIndex":  0
+        "answerIndex":  0,
+        "explanation":  "棋盘覆盖将棋盘分成四个子棋盘，用 L 型骨牌盖住无残缺的三格后递归处理，体现的是分治思想。"
     },
     {
         "type":  "choice",
@@ -212,7 +229,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "A, D, C, R, F, Q, M, S, Y, P, H, X",
                         "H, C, Q, P, A, M, S, R, D, F, X, Y"
                     ],
-        "answerIndex":  3
+        "answerIndex":  3,
+        "explanation":  "第一趟从左向右冒泡，较大元素持续后移：Q 先与 H、C 交换，随后最大值 Y 一路交换到末尾，得到 H,C,Q,P,A,M,S,R,D,F,X,Y。"
     },
     {
         "type":  "choice",
@@ -223,7 +241,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "T(n)=T(n/2)+1",
                         "T(n)=3nlog n"
                     ],
-        "answerIndex":  2
+        "answerIndex":  2,
+        "explanation":  "四个效率分别为 O(n)、O(n²)、O(log n)、O(nlog n)，其中 T(n)=T(n/2)+1 的阶最低，效率最优。"
     },
     {
         "type":  "choice",
@@ -234,7 +253,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "最小花费生成树问题",
                         "部分背包问题"
                     ],
-        "answerIndex":  1
+        "answerIndex":  1,
+        "explanation":  "N 皇后需要回溯搜索，局部贪心选择不能保证得到全局解；其余三项都可用贪心法求解。"
     },
     {
         "type":  "choice",
@@ -245,7 +265,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "10，15，14，20，18，40，36，21",
                         "15，10，14，18，20，36，40，21"
                     ],
-        "answerIndex":  0
+        "answerIndex":  0,
+        "explanation":  "以 20 为枢轴，先从右端找到 10 移到首位，再从左端找到 21 移到右侧空位，最后 20 归位，得到 10,15,14,18,20,36,40,21。"
     },
     {
         "type":  "choice",
@@ -256,7 +277,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "动态规划",
                         "穷举"
                     ],
-        "answerIndex":  1
+        "answerIndex":  1,
+        "explanation":  "活动安排问题按结束时间最早贪心，可安排最多数量的相容活动，因此最好用贪心算法。"
     },
     {
         "type":  "choice",
@@ -267,7 +289,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "O(1)",
                         "O(n²)"
                     ],
-        "answerIndex":  2
+        "answerIndex":  2,
+        "explanation":  "数组元素连续存放，按下标可直接算出地址，随机访问第 i 个元素与 n 无关，平均时间复杂度为 O(1)。"
     },
     {
         "type":  "choice",
@@ -278,7 +301,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                         "计算机执行指令的速度",
                         "硬盘大小"
                     ],
-        "answerIndex":  3
+        "answerIndex":  3,
+        "explanation":  "算法策略、问题规模和机器执行指令的速度都会影响运行时间，硬盘大小与程序执行时间没有直接关系。"
     },
     {
         "type":  "fill",
@@ -290,7 +314,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                        [
                            "a[i][j]=k"
                        ]
-                   ]
+                   ],
+        "explanation":  "外层 i 控制行号，内层 j 只需遍历到 i，故第一空填 j\u003c=i；第二空把当前序号 k 写入 a[i][j]，随后 k 自增。"
     },
     {
         "type":  "fill",
@@ -302,7 +327,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                        [
                            "select(a,j+1,right,k-j-1+left)"
                        ]
-                   ]
+                   ],
+        "explanation":  "i 向右扫描跳过小于枢轴的元素，故第一空填 a[i]\u003cpivot；当 k 大于左段长度 j-left+1 时，应在右段查找第 k-(j-left+1) 小元素。"
     },
     {
         "type":  "fill",
@@ -314,7 +340,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                        [
                            "a[ind-1]"
                        ]
-                   ]
+                   ],
+        "explanation":  "第一空取出 num2 的末位存入 a[ind]；循环结束后 a[ind-1] 是最高位，故先输出 eng[a[ind-1]]，再倒序输出其余各位。"
     },
     {
         "type":  "fill",
@@ -326,7 +353,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                        [
                            "z=z-a*b[i]"
                        ]
-                   ]
+                   ],
+        "explanation":  "先求找零 z=y-x；再按 50、20、10、5、2、1 从大到小贪心，a 为当前面值张数，z=z-a*b[i] 更新剩余金额。"
     },
     {
         "type":  "fill",
@@ -338,7 +366,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                        [
                            "print(a[j])"
                        ]
-                   ]
+                   ],
+        "explanation":  "第一空取 n 的末位存入 a[i] 并右移 n，循环结束时 a[i] 存最高位；第二空从 i 到 0 倒序输出，正好从高位到低位。"
     },
     {
         "type":  "fill",
@@ -353,7 +382,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                        [
                            "lmin\u003ermin"
                        ]
-                   ]
+                   ],
+        "explanation":  "当 a[i]\u003ca[j] 时最大值取 a[j]、最小值应取 a[i]，故第一空应为 fmin=a[i]；题库参考答案写作 fmin=a[j]，与分支条件不符。"
     },
     {
         "type":  "fill",
@@ -369,7 +399,7 @@ window.QUIZ_PRESETS['algorithms'] = {
                            "k=9"
                        ]
                    ],
-        "explanation":  "注：本题参考答案存疑，建议人工复核后再使用。"
+        "explanation":  "第一空 t=y2 mod 10 取出当前末位；第二空 p[t]=1 表示该数字尚未出现；第三空判断 9 位是否互不相同，应填 k==9（题库记作 k=9）。"
     },
     {
         "type":  "fill",
@@ -384,7 +414,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                        [
                            "coin + ((n+1)/3) * 2, n - (((n+1)/3) * 2)"
                        ]
-                   ]
+                   ],
+        "explanation":  "将硬币尽量三等分，先比较前两份总重量；第一份重则假币在第一份，第二份重则在第二份，相等则在第三份，递归缩小范围。"
     },
     {
         "type":  "fill",
@@ -399,7 +430,8 @@ window.QUIZ_PRESETS['algorithms'] = {
                        [
                            "b/10"
                        ]
-                   ]
+                   ],
+        "explanation":  "从字符串末尾取字符并减 48 转成数字，乘长整数后加低位进位；当前位存 b mod 10，进位 b/10 留给下一位。"
     },
     {
         "type":  "fill",
@@ -418,7 +450,7 @@ window.QUIZ_PRESETS['algorithms'] = {
                            "tc+s-1"
                        ]
                    ],
-        "explanation":  "注：本题参考答案存疑，建议人工复核后再使用。"
+        "explanation":  "size\u003c2 时已无残缺格可覆盖，直接 return；判断残缺格在左上子棋盘需 dr\u003ctr+s 且 dc\u003ctc+s；再用 L 型骨牌覆盖另外三个子棋盘的角格。"
     }
 ]
 };
