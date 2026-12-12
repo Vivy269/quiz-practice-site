@@ -115,6 +115,13 @@
     return questionType(question) === 'fill';
   }
 
+  /** 带选项池的填空题：每个空从自己的选项池中选择一个答案 */
+  function isSelectFill(question) {
+    return isFillQuestion(question) &&
+      Array.isArray(question.blankOptions) &&
+      question.blankOptions.length > 0;
+  }
+
   function isJudgmentQuestion(question) {
     return questionType(question) === 'judgment';
   }
@@ -165,9 +172,31 @@
     };
   }
 
+  /** 带选项池的填空：每空对应固定答案，顺序不可互换 */
+  function matchSelectFillAnswers(question, answer) {
+    var blanks = question.blanks || [];
+    var typed = (Array.isArray(answer) ? answer : []);
+    if (!blanks.length || typed.length !== blanks.length) return null;
+
+    var assignment = [];
+    for (var i = 0; i < blanks.length; i++) {
+      var group = Array.isArray(blanks[i]) ? blanks[i] : [blanks[i]];
+      var accepted = group.map(normalizeAnswerText).filter(Boolean);
+      var value = normalizeAnswerText(typed[i]);
+      if (!value || accepted.indexOf(value) < 0) return null;
+      assignment.push(i);
+    }
+    return {
+      assignment: assignment,
+      typed: typed.map(function (item) { return String(item === null || item === undefined ? '' : item); })
+    };
+  }
+
   function isAnswerCorrect(question, answer) {
     if (isFillQuestion(question)) {
-      return matchFillAnswers(question, answer) !== null;
+      return isSelectFill(question)
+        ? matchSelectFillAnswers(question, answer) !== null
+        : matchFillAnswers(question, answer) !== null;
     }
     return answer === question.answerIndex;
   }
@@ -365,6 +394,9 @@
             return Array.isArray(group) ? group.slice() : [group];
           })
           : [],
+        blankOptions: type === 'fill' && Array.isArray(question.blankOptions)
+          ? question.blankOptions.map(function (pool) { return pool.slice(); })
+          : [],
         explanation: question.explanation || '',
         userAnswerText: answerToText(question, userAnswer),
         correctAnswerText: correctAnswerToText(question),
@@ -399,7 +431,11 @@
 
   function wrongbookToQuestion(entry) {
     if (entry.type === 'fill') {
-      return { stem: entry.stem, type: 'fill', blanks: entry.blanks, explanation: entry.explanation || '' };
+      var restored = { stem: entry.stem, type: 'fill', blanks: entry.blanks, explanation: entry.explanation || '' };
+      if (Array.isArray(entry.blankOptions) && entry.blankOptions.length) {
+        restored.blankOptions = entry.blankOptions.map(function (pool) { return pool.slice(); });
+      }
+      return restored;
     }
     if (entry.type === 'judgment') {
       return {
@@ -603,7 +639,10 @@
         '<div class="wrong-answer">' +
           '你的答案：<span class="err">' + esc(entry.userAnswerText || '未作答') + '</span><br />' +
           '正确答案：<span class="ok">' + esc(entry.correctAnswerText) + '</span>' +
-          (type === 'fill' ? '<br /><span class="muted small">填空题按空匹配，填写顺序不限。</span>' : '') +
+          (type === 'fill' ? '<br /><span class="muted small">' +
+            (Array.isArray(entry.blankOptions) && entry.blankOptions.length
+              ? '每个空从对应选项池中选择。'
+              : '填空题按空匹配，填写顺序不限。') + '</span>' : '') +
         '</div>' +
         '<div class="wrong-actions">' +
           '<button type="button" class="btn ghost small" data-redo="' + entry.id + '">重做本题</button>' +
@@ -703,6 +742,9 @@
           copy.blanks = (question.blanks || question.answers || []).map(function (group) {
             return Array.isArray(group) ? group.slice() : [group];
           });
+          if (Array.isArray(question.blankOptions) && question.blankOptions.length) {
+            copy.blankOptions = question.blankOptions.map(function (pool) { return pool.slice(); });
+          }
         } else {
           copy.options = (question.options || []).slice();
           copy.answerIndex = question.answerIndex;
@@ -806,7 +848,7 @@
 
     activeBank = data.questions.map(function (question) {
       if (question.type === 'fill') {
-        return {
+        var restored = {
           stem: question.stem,
           type: 'fill',
           blanks: question.blanks.map(function (group) {
@@ -814,6 +856,10 @@
           }),
           explanation: question.explanation || ''
         };
+        if (Array.isArray(question.blankOptions) && question.blankOptions.length) {
+          restored.blankOptions = question.blankOptions.map(function (pool) { return pool.map(String); });
+        }
+        return restored;
       }
       return {
         stem: question.stem,
@@ -1202,7 +1248,10 @@
     if (!blanks.length) return { error: '填空题答案为空' };
     if (blanks.length > 8) return { error: '填空题空位过多（最多 8 个）' };
 
-    var expected = countStemBlanks(stem);
+    var rawBlankOptions = raw.blankOptions !== undefined ? raw.blankOptions : raw.blankChoices;
+    var expected = Array.isArray(rawBlankOptions) && rawBlankOptions.length
+      ? rawBlankOptions.length
+      : countStemBlanks(stem);
     if (expected !== blanks.length) {
       return {
         error: '题干空位数量（' + expected + '）与答案组数（' + blanks.length +
@@ -1211,6 +1260,40 @@
     }
 
     var fill = { stem: stem, type: 'fill', blanks: blanks };
+
+    // 选项池填空：blankOptions 外层每项对应一个空，内层为该空可选项
+    if (rawBlankOptions !== undefined && rawBlankOptions !== null) {
+      if (!Array.isArray(rawBlankOptions)) return { error: 'blankOptions 应为数组' };
+      if (rawBlankOptions.length !== blanks.length) {
+        return { error: '选项池数量（' + rawBlankOptions.length + '）与空位数量（' + blanks.length + '）不一致' };
+      }
+      var blankOptions = [];
+      var poolError = '';
+      rawBlankOptions.forEach(function (pool, index) {
+        if (poolError) return;
+        if (!Array.isArray(pool) || pool.length < 2) {
+          poolError = '第 ' + (index + 1) + ' 空的选项不足（至少需要 2 个）';
+          return;
+        }
+        var cleanedPool = pool.map(function (item) {
+          return String(item === null || item === undefined ? '' : item).trim();
+        }).filter(Boolean);
+        if (cleanedPool.length !== pool.length) {
+          poolError = '第 ' + (index + 1) + ' 空存在空选项';
+          return;
+        }
+        var accepted = blanks[index].map(normalizeAnswerText);
+        var missing = accepted.filter(function (item) { return cleanedPool.map(normalizeAnswerText).indexOf(item) < 0; });
+        if (missing.length) {
+          poolError = '第 ' + (index + 1) + ' 空的正确答案不在选项池中';
+          return;
+        }
+        blankOptions.push(cleanedPool);
+      });
+      if (poolError) return { error: poolError };
+      fill.blankOptions = blankOptions;
+    }
+
     var fillExplain = raw.explanation !== undefined ? raw.explanation : raw.explain !== undefined ? raw.explain : raw.analysis !== undefined ? raw.analysis : raw['解析'];
     if (fillExplain) fill.explanation = String(fillExplain).trim();
     return { question: fill };
@@ -1635,6 +1718,11 @@
                 return group.map(function (alt) { return String(alt); });
               })
             };
+            if (Array.isArray(item.blankOptions) && item.blankOptions.length) {
+              fill.blankOptions = item.blankOptions.map(function (pool) {
+                return (Array.isArray(pool) ? pool : []).map(function (text) { return String(text); });
+              });
+            }
             if (item.explanation) fill.explanation = String(item.explanation);
             return fill;
           }
@@ -2417,6 +2505,28 @@
   function renderFillInputs(question, value, locked) {
     var values = Array.isArray(value) ? value : [];
     var blanks = question.blanks || question.answers || [];
+
+    if (isSelectFill(question)) {
+      var selectRows = blanks.map(function (_, index) {
+        var pool = question.blankOptions[index] || [];
+        var current = values[index] === undefined ? '' : String(values[index]);
+        var options = '<option value="">请选择</option>' + pool.map(function (text, optionIndex) {
+          var letter = LETTERS[optionIndex] || String(optionIndex + 1);
+          return '<option value="' + esc(text) + '"' + (current === text ? ' selected' : '') + '>' +
+            letter + '. ' + esc(text) + '</option>';
+        }).join('');
+        return '<label class="fill-row fill-row-select">' +
+          '<span class="fill-key">（' + (LETTERS[index] || String(index + 1)) + '）</span>' +
+          '<select class="fill-input fill-select" data-blank="' + index + '"' +
+          (locked ? ' disabled' : '') + '>' + options + '</select>' +
+          '</label>';
+      }).join('');
+
+      return '<div class="fill-wrap">' + selectRows +
+        '<p class="muted small fill-hint">每个空从对应选项池中选择一个答案；空号与题干中的（A）（B）对应。</p>' +
+        '</div>';
+    }
+
     var rows = blanks.map(function (_, index) {
       return '<label class="fill-row">' +
         '<span class="fill-key">第 ' + (index + 1) + ' 空</span>' +
@@ -2487,8 +2597,8 @@
 
     if (isFillQuestion(question)) {
       var blanks = question.blanks || question.answers || [];
-      html += '<p class="feedback-line">你的填写：' + esc(answerToText(question, answer)) + '</p>';
-      html += '<p class="feedback-line">正确答案（填写顺序不限）：<strong>' +
+      html += '<p class="feedback-line">你的选择：' + esc(answerToText(question, answer)) + '</p>';
+      html += '<p class="feedback-line">正确答案' + (isSelectFill(question) ? '（按空对应）：' : '（填写顺序不限）：') + '<strong>' +
         esc(blanks.map(function (group) { return Array.isArray(group) ? group[0] : group; }).join(' / ')) + '</strong></p>';
     } else {
       var order = item && item.optOrder ? item.optOrder : question.options.map(function (_, index) { return index; });
@@ -2545,7 +2655,7 @@
     if (isFillQuestion(question)) {
       $('#q-options').innerHTML = renderFillInputs(question, selected, locked);
       if (!locked) {
-        var firstInput = $('#q-options input[data-blank]');
+        var firstInput = $('#q-options [data-blank]');
         if (firstInput) firstInput.focus();
       }
     } else {
@@ -2833,7 +2943,7 @@
     });
 
     $('#q-options').addEventListener('input', function (event) {
-      var input = event.target.closest('input[data-blank]');
+      var input = event.target.closest('[data-blank]');
       if (!input || !session) return;
       var item = session.items[session.index];
       var question = activeBank[item.qi];
@@ -2843,6 +2953,23 @@
       var current = session.answers[session.index];
       var values = Array.isArray(current) ? current.slice() : [];
       values[Number(input.dataset.blank)] = input.value;
+      session.answers[session.index] = values;
+      renderQuizStatus();
+      scheduleProgressSave();
+    });
+
+    // 下拉选择在部分浏览器只触发 change，补一个监听避免漏记
+    $('#q-options').addEventListener('change', function (event) {
+      var select = event.target.closest('select[data-blank]');
+      if (!select || !session) return;
+      var item = session.items[session.index];
+      var question = activeBank[item.qi];
+      if (!isSelectFill(question)) return;
+      if (session.mode === 'instant' && session.judged[session.index] !== null) return;
+
+      var current = session.answers[session.index];
+      var values = Array.isArray(current) ? current.slice() : [];
+      values[Number(select.dataset.blank)] = select.value;
       session.answers[session.index] = values;
       renderQuizStatus();
       scheduleProgressSave();

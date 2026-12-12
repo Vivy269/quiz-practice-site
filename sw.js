@@ -1,5 +1,5 @@
 /* 题库练习 · 离线缓存（可选 PWA 增强，不依赖 CDN） */
-var CACHE_NAME = 'quiz-practice-v7';
+var CACHE_NAME = 'quiz-practice-v8';
 var CORE_ASSETS = [
   './',
   './index.html',
