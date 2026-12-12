@@ -172,11 +172,26 @@
     };
   }
 
-  /** 带选项池的填空：每空对应固定答案，顺序不可互换 */
+  /** 带选项池的填空：每空对应固定答案，顺序不可互换；unordered 为真时按集合匹配 */
   function matchSelectFillAnswers(question, answer) {
     var blanks = question.blanks || [];
     var typed = (Array.isArray(answer) ? answer : []);
     if (!blanks.length || typed.length !== blanks.length) return null;
+
+    if (question.unordered) {
+      var expected = blanks.map(function (group) {
+        var first = Array.isArray(group) ? group[0] : group;
+        return normalizeAnswerText(first);
+      }).sort();
+      var actual = typed.map(normalizeAnswerText).sort();
+      for (var k = 0; k < expected.length; k++) {
+        if (!actual[k] || expected[k] !== actual[k]) return null;
+      }
+      return {
+        assignment: typed.map(function (_, index) { return index; }),
+        typed: typed.map(function (item) { return String(item === null || item === undefined ? '' : item); })
+      };
+    }
 
     var assignment = [];
     for (var i = 0; i < blanks.length; i++) {
@@ -397,6 +412,7 @@
         blankOptions: type === 'fill' && Array.isArray(question.blankOptions)
           ? question.blankOptions.map(function (pool) { return pool.slice(); })
           : [],
+        unordered: type === 'fill' ? !!question.unordered : false,
         explanation: question.explanation || '',
         userAnswerText: answerToText(question, userAnswer),
         correctAnswerText: correctAnswerToText(question),
@@ -435,6 +451,7 @@
       if (Array.isArray(entry.blankOptions) && entry.blankOptions.length) {
         restored.blankOptions = entry.blankOptions.map(function (pool) { return pool.slice(); });
       }
+      if (entry.unordered) restored.unordered = true;
       return restored;
     }
     if (entry.type === 'judgment') {
@@ -745,6 +762,7 @@
           if (Array.isArray(question.blankOptions) && question.blankOptions.length) {
             copy.blankOptions = question.blankOptions.map(function (pool) { return pool.slice(); });
           }
+          if (question.unordered) copy.unordered = true;
         } else {
           copy.options = (question.options || []).slice();
           copy.answerIndex = question.answerIndex;
@@ -859,6 +877,7 @@
         if (Array.isArray(question.blankOptions) && question.blankOptions.length) {
           restored.blankOptions = question.blankOptions.map(function (pool) { return pool.map(String); });
         }
+        if (question.unordered) restored.unordered = true;
         return restored;
       }
       return {
@@ -1293,6 +1312,7 @@
       if (poolError) return { error: poolError };
       fill.blankOptions = blankOptions;
     }
+    if (raw.unordered === true) fill.unordered = true;
 
     var fillExplain = raw.explanation !== undefined ? raw.explanation : raw.explain !== undefined ? raw.explain : raw.analysis !== undefined ? raw.analysis : raw['解析'];
     if (fillExplain) fill.explanation = String(fillExplain).trim();
@@ -1723,6 +1743,7 @@
                 return (Array.isArray(pool) ? pool : []).map(function (text) { return String(text); });
               });
             }
+            if (item.unordered === true) fill.unordered = true;
             if (item.explanation) fill.explanation = String(item.explanation);
             return fill;
           }
