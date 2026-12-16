@@ -2,7 +2,8 @@
 window.QUIZ_PRESETS = window.QUIZ_PRESETS || {};
 window.QUIZ_PRESETS['network'] = {
   name: '《计算机网络练习题库》',
-  description: '单选题 55 道 + 填空题 24 道 + 判断题 5 道',
+  version: 2,
+  description: '单选题 96 道 + 填空题 24 道 + 判断题 24 道',
   questions: [
     {
         "type":  "choice",
@@ -107,7 +108,7 @@ window.QUIZ_PRESETS['network'] = {
                         "服务原语",
                         "服务访问点",
                         "服务数据单元",
-                        "协议数据单元、IEEE 802.5"
+                        "协议数据单元"
                     ],
         "answerIndex":  1,
         "explanation":  "同一系统中上下层之间通过服务访问点（SAP）交互，SAP 就是层间接口。"
@@ -234,7 +235,7 @@ window.QUIZ_PRESETS['network'] = {
     },
     {
         "type":  "choice",
-        "stem":  "按频率分割信道的方法叫______。",
+        "stem":  "按频率分割信道的方法叫（ ）。",
         "options":  [
                         "FDM",
                         "TDM",
@@ -586,8 +587,8 @@ window.QUIZ_PRESETS['network'] = {
         "options":  [
                         "192.29.6.20",
                         "192.41.6.20",
-                        "C0.29.6.14",
-                        "C0.29.6.14"
+                        "0.0.29.6.14",
+                        "0.0.41.6.20"
                     ],
         "answerIndex":  1,
         "explanation":  "0xC0290614 按字节转换为十进制即 192.41.6.20。"
@@ -663,6 +664,498 @@ window.QUIZ_PRESETS['network'] = {
                     ],
         "answerIndex":  0,
         "explanation":  "210.37.40.54 是合法的点分十进制 IP 地址格式。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "下面哪一项属于应用层协议？（ ）",
+        "options":  [
+                        "HTTP",
+                        "IP",
+                        "TCP",
+                        "ARP"
+                    ],
+        "answerIndex":  0,
+        "explanation":  "HTTP（超文本传输协议）工作在应用层；IP 属于网络层，TCP 属于传输层，ARP 用于 IP 地址到 MAC 地址的解析。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "下列哪一项是描述网络拥塞现象的指标？（ ）",
+        "options":  [
+                        "带宽利用率",
+                        "丢包率",
+                        "时延抖动",
+                        "吞吐量"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "网络拥塞时路由器队列溢出、分组被丢弃，丢包率会明显上升，因此丢包率是描述网络拥塞的重要指标。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "下列关于传输层和网络层的关系，正确的是？（ ）",
+        "options":  [
+                        "传输层是网络层的上层",
+                        "网络层是传输层的上层",
+                        "两者平级",
+                        "两者没有关系"
+                    ],
+        "answerIndex":  0,
+        "explanation":  "传输层位于网络层之上，为应用进程提供端到端的通信服务；网络层负责分组的寻址与路由转发。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "下列属于网络层功能的是？（ ）",
+        "options":  [
+                        "进程寻址",
+                        "路由选择",
+                        "流量控制",
+                        "可靠传输"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "网络层负责分组转发和路由选择；进程寻址属于传输层，流量控制和可靠传输主要是传输层的功能。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "子网掩码 255.255.248.0 对应的网络前缀长度是？（ ）",
+        "options":  [
+                        "19",
+                        "20",
+                        "21",
+                        "22"
+                    ],
+        "answerIndex":  2,
+        "explanation":  "255.255.248.0 的第三个字节为 248，即二进制 11111000，前两字节 16 位加 5 位得到网络前缀 /21。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "IP 地址 172.16.0.0/16 划分为 /24 的子网，子网个数是？（ ）",
+        "options":  [
+                        "128",
+                        "256",
+                        "512",
+                        "1024"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "从 /16 划分到 /24 需要向主机位借用 8 位，因此可得到 2^8 = 256 个子网。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "SMTP 协议用于？（ ）",
+        "options":  [
+                        "接收邮件",
+                        "发送邮件",
+                        "网页浏览",
+                        "文件传输"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "SMTP（简单邮件传输协议）用于发送邮件；POP3 和 IMAP 用于接收邮件，HTTP 用于网页浏览，FTP 用于文件传输。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "下列端口号对应 HTTPS 协议的是？（ ）",
+        "options":  [
+                        "80",
+                        "25",
+                        "110",
+                        "443"
+                    ],
+        "answerIndex":  3,
+        "explanation":  "HTTPS 默认使用 TCP 443 端口；80 是 HTTP，25 是 SMTP，110 是 POP3。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "POP3 协议的主要作用是？（ ）",
+        "options":  [
+                        "发送邮件",
+                        "接收邮件",
+                        "网页浏览",
+                        "文件传输"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "POP3（邮局协议第 3 版）用于从邮件服务器接收邮件；SMTP 负责发送，HTTP 用于网页浏览，FTP 用于文件传输。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "下列哪个不是传输层协议？（ ）",
+        "options":  [
+                        "TCP",
+                        "IP",
+                        "UDP",
+                        "SCTP"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "TCP、UDP 和 SCTP 都是传输层协议；IP 属于网络层，负责数据包的寻址和路由。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "TCP 三次握手中，服务器发送的报文段中哪个标志位是 1？（ ）",
+        "options":  [
+                        "SYN",
+                        "ACK",
+                        "FIN",
+                        "SYN + ACK"
+                    ],
+        "answerIndex":  3,
+        "explanation":  "第二次握手时服务器同时置 SYN=1 和 ACK=1，所以正确选项是 SYN + ACK。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "下列哪个是 TCP 提供的服务？（ ）",
+        "options":  [
+                        "可靠的面向连接的字节流",
+                        "无连接的数据报",
+                        "尽力而为的传输",
+                        "不保证顺序的传输"
+                    ],
+        "answerIndex":  0,
+        "explanation":  "TCP 提供面向连接的、可靠的字节流服务；无连接、不可靠的尽力而为传输是 UDP/IP 的特点。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "TCP 滑动窗口的作用是？（ ）",
+        "options":  [
+                        "拥塞控制",
+                        "流量控制",
+                        "差错控制",
+                        "路由选择"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "TCP 利用滑动窗口根据接收方的接收能力控制发送速率，属于流量控制；拥塞控制则关注网络整体负载。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "在 TCP 四次挥手过程中，客户端发送 FIN 报文段后进入什么状态？（ ）",
+        "options":  [
+                        "FIN_WAIT_1",
+                        "FIN_WAIT_2",
+                        "TIME_WAIT",
+                        "CLOSE_WAIT"
+                    ],
+        "answerIndex":  0,
+        "explanation":  "客户端主动关闭连接时先发送 FIN，随后进入 FIN_WAIT_1 状态，收到服务器 ACK 后进入 FIN_WAIT_2。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "HTTP 默认使用的传输层协议和端口号是？（ ）",
+        "options":  [
+                        "TCP, 443",
+                        "TCP, 80",
+                        "UDP, 53",
+                        "UDP, 161"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "HTTP 默认基于 TCP，使用 80 端口；443 是 HTTPS，53 是 DNS，161 是 SNMP。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "下列关于 IP 地址说法正确的是？（ ）",
+        "options":  [
+                        "IP 地址是数据链路层地址",
+                        "IP 地址是硬件地址",
+                        "IP 地址是固定不变的",
+                        "IP 地址是网络层地址"
+                    ],
+        "answerIndex":  3,
+        "explanation":  "IP 地址是网络层逻辑地址；MAC 地址是数据链路层的硬件地址，IP 地址可随接入网络变化。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "在以太网中，使用 MAC 地址作为寻址的协议是？（ ）",
+        "options":  [
+                        "IP",
+                        "ARP",
+                        "TCP",
+                        "HTTP"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "ARP 根据 IP 地址查询目标主机的 MAC 地址，并以 MAC 地址在链路层封装和寻址帧。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "以太网中检测冲突的机制是？（ ）",
+        "options":  [
+                        "CSMA/CD",
+                        "CSMA/CA",
+                        "TDMA",
+                        "FDMA"
+                    ],
+        "answerIndex":  0,
+        "explanation":  "传统以太网使用 CSMA/CD 进行载波监听和冲突检测；CSMA/CA 用于无线局域网，主要通过避免冲突来工作。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "音频电话连接支持的带宽为 B=3KHz，而信噪比是 30dB，求信道的极限容量。（ ）",
+        "options":  [
+                        "30kbps",
+                        "3kbps",
+                        "15kbps",
+                        "90kbps"
+                    ],
+        "answerIndex":  0,
+        "explanation":  "信噪比 30 dB 表示 S/N=1000，由香农公式 C=B·log2(1+S/N)≈3kHz×log2(1001)≈30kbps。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "以下哪个是正确的 MAC 地址？（ ）",
+        "options":  [
+                        "00-01-AA-08",
+                        "00-01-AA-08-0D-80",
+                        "1031",
+                        "192.20.0.1"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "MAC 地址由 6 个字节组成，通常写成 12 位十六进制数，格式如 00-01-AA-08-0D-80。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "以太网地址是由（ ）字节组成的。",
+        "options":  [
+                        "3",
+                        "6",
+                        "4",
+                        "5"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "以太网 MAC 地址长度是 48 位，即 6 个字节。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "在以太网中，当一台主机发送数据时，总线上所有计算机都能检测到这个数据信号，只有数据帧中的目的地址与某主机的地址一致时，该主机才接收这个数据帧。这里所提到的地址是（ ）。",
+        "options":  [
+                        "MAC 地址",
+                        "IP 地址",
+                        "端口",
+                        "地理位置"
+                    ],
+        "answerIndex":  0,
+        "explanation":  "以太网帧使用 MAC 地址标识目的主机，网卡只接收目的 MAC 地址匹配的帧，因此这里是 MAC 地址。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "50Mbps 交换式以太网的全双工端口带宽为（ ）。",
+        "options":  [
+                        "200Mbps",
+                        "100Mbps",
+                        "150Mbps",
+                        "300Mbps"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "全双工端口可同时发送和接收，每个方向 50Mbps，所以端口总带宽为 50+50=100Mbps。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "CSMA/CD 是一种（ ）工作方式。",
+        "options":  [
+                        "全双工",
+                        "半双工",
+                        "单工",
+                        "其他方式"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "CSMA/CD 的站点一边发送一边检测冲突，需要共享信道，属于半双工工作方式。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "一个使用 CSMA/CA 的网络上，计算机 A 的帧间隔是 2 时隙，计算机 B 的帧间隔是 6 时隙，如果计算机 C 使用（ ）帧间隔可以获得最高优先级。",
+        "options":  [
+                        "8 时隙",
+                        "5 时隙",
+                        "3 时隙",
+                        "1 时隙"
+                    ],
+        "answerIndex":  3,
+        "explanation":  "帧间隔越短，站点等待越少、优先级越高；1 时隙是选项中最短的，因此可获得最高优先级。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "一个 C 类地址，采用了 255.255.255.224 作为子网掩码，那么这个 C 类地址可以划分为（ ）个子网。",
+        "options":  [
+                        "4",
+                        "8",
+                        "16",
+                        "32"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "C 类地址默认前缀为 /24，掩码 255.255.255.224 为 /27，借用了 3 位主机位，可划分子网数 2^3 = 8。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "1 个划分 1000 个子网的 B 类地址，其子网掩码为 （ ）。",
+        "options":  [
+                        "255.255.255.0",
+                        "255.0.0.0",
+                        "255.255.255.192",
+                        "255.254.0.0"
+                    ],
+        "answerIndex":  2,
+        "explanation":  "B 类地址默认 /16，划分 1000 个子网至少需要 10 位（2^10=1024），因此前缀为 /26，掩码是 255.255.255.192。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "假定一台主机的 IP 地址是 222.205.74.56，子网掩码为 255.255.240.0，该子网地址为（ ）。",
+        "options":  [
+                        "222.205.0.0",
+                        "222.205.64.0",
+                        "222.205.72.0",
+                        "222.205.74.0"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "74 的二进制为 01001010，与 240（11110000）按位与得 01000000，即 64，所以子网地址为 222.205.64.0。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "主机号全为 0 的 IP 地址是（ ）。",
+        "options":  [
+                        "网络地址",
+                        "广播地址",
+                        "回送地址",
+                        "0 地址"
+                    ],
+        "answerIndex":  0,
+        "explanation":  "主机号全为 0 表示本网络地址；主机号全为 1 表示广播地址。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "以下（ ）协议完成了从网卡 MAC 地址到 IP 地址的映射。",
+        "options":  [
+                        "RARP 协议",
+                        "ARP 协议",
+                        "IGMP 协议",
+                        "ICMP 协议"
+                    ],
+        "answerIndex":  0,
+        "explanation":  "RARP 完成从 MAC 地址到 IP 地址的映射；ARP 完成从 IP 地址到 MAC 地址的映射。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "一个 C 类网，需要将网络分为 8 个子网，每个子网最多 15 台主机，下列合适的掩码？（ ）",
+        "options":  [
+                        "255.255.255.240",
+                        "255.255.255.224",
+                        "255.255.255.248",
+                        "没有合适的子网掩码"
+                    ],
+        "answerIndex":  3,
+        "explanation":  "分为 8 个子网需借 3 位主机位（/27），此时每个子网可用主机数为 2^5-2=30，超过 15 台；若限制每子网最多 15 台，掩码需为 /28，但那样会得到 16 个子网，因此没有合适的子网掩码。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "IP 地址 190.223.27.13/26 的网络地址 （ ）。",
+        "options":  [
+                        "190.0.0.0",
+                        "190.223.0.0",
+                        "190.223.27.0",
+                        "190.223.27.1"
+                    ],
+        "answerIndex":  2,
+        "explanation":  "掩码 /26 为 255.255.255.192，27 与 192 按位与为 0，所以网络地址是 190.223.27.0。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "路由技术的核心内容是 （ ）。",
+        "options":  [
+                        "路由算法和协议",
+                        "提高路由器性能方法",
+                        "网络地址复用方法",
+                        "网络安全技术"
+                    ],
+        "answerIndex":  0,
+        "explanation":  "路由技术的核心是路由算法和路由协议，它们决定分组如何从源网络转发到目的网络。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "在 Internet 的几种路由协议中，（ ）采用了链路状态路由算法。",
+        "options":  [
+                        "RIP",
+                        "BGP",
+                        "OSPF",
+                        "NAT"
+                    ],
+        "answerIndex":  2,
+        "explanation":  "OSPF 采用链路状态路由算法；RIP 使用距离向量算法，BGP 是路径向量协议，NAT 用于地址转换。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "TCP/IP 是（ ）使用的协议标准。",
+        "options":  [
+                        "Novell 网",
+                        "ATM 网",
+                        "以太网",
+                        "Internet"
+                    ],
+        "answerIndex":  3,
+        "explanation":  "TCP/IP 是 Internet 使用的协议标准，也常称为 Internet 协议族。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "将主机域名解析为 IP 地址的方法有 （ ）。",
+        "options":  [
+                        "用电子邮件",
+                        "用 DNS",
+                        "用文件传输",
+                        "用 passwd 文件"
+                    ],
+        "answerIndex":  1,
+        "explanation":  "DNS（域名系统）负责将主机域名解析为对应的 IP 地址。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "TCP/IP 协议应用层中 HTTP 协议与传输层进行交换数据的端口号是（ ）。",
+        "options":  [
+                        "80",
+                        "110",
+                        "21",
+                        "28"
+                    ],
+        "answerIndex":  0,
+        "explanation":  "HTTP 默认使用 80 端口；110 是 POP3，21 是 FTP，28 不是常见应用层端口。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "在 TCP 数据段的布局格式中，头开始的固定格式长度是（ ）。",
+        "options":  [
+                        "20 字节",
+                        "24 字节",
+                        "32 字节",
+                        "36 字节"
+                    ],
+        "answerIndex":  0,
+        "explanation":  "TCP 首部固定部分的长度是 20 字节，最多可加上 40 字节选项，因此首部最长 60 字节。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "UDP 数据报比 IP 数据报多提供了（ ）服务。",
+        "options":  [
+                        "流量控制",
+                        "拥塞控制",
+                        "端口功能",
+                        "路由转发"
+                    ],
+        "answerIndex":  2,
+        "explanation":  "UDP 在 IP 之上增加了端口号，用于区分主机中的不同应用进程；UDP 不提供流量控制和拥塞控制。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "TCP/IP 是互联网络重要的通信协议，有许多实用程序基于此协议，下面（ ）程序不在此列。",
+        "options":  [
+                        "电子邮件",
+                        "文件传输",
+                        "WWW 浏览",
+                        "字处理"
+                    ],
+        "answerIndex":  3,
+        "explanation":  "电子邮件、文件传输和 WWW 浏览都依赖 TCP/IP 协议；字处理属于本地文档编辑，不是网络通信程序。"
+    },
+    {
+        "type":  "choice",
+        "stem":  "FTP 服务器侦听用户连接请求的端口是（ ）",
+        "options":  [
+                        "21",
+                        "23",
+                        "70",
+                        "80"
+                    ],
+        "answerIndex":  0,
+        "explanation":  "FTP 控制连接使用 21 端口，数据连接使用 20 端口；23 是 Telnet，80 是 HTTP。"
     },
     {
         "type":  "fill",
@@ -1005,6 +1498,120 @@ window.QUIZ_PRESETS['network'] = {
         "stem":  "全双工通信，即通信的双方都可以发送信息，但不能双方同时发送。",
         "answer":  "错误",
         "explanation":  "错误。全双工允许通信双方在同一时刻同时发送和接收数据。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "在使用交换机的以太网中，所有的节点都可以同时收发数据。",
+        "answer":  "正确",
+        "explanation":  "正确。交换机的每个端口是独立的冲突域，在全双工模式下各端口所连主机可以同时发送和接收数据。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "RIP 协议采用了链路状态路由算法。",
+        "answer":  "错误",
+        "explanation":  "错误。RIP 使用距离向量路由算法，OSPF 才使用链路状态路由算法。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "主机 A ping 主机 B 时，ICMP 回显请求报文的目的 IP 地址是主机 B 的 IP 地址。",
+        "answer":  "正确",
+        "explanation":  "正确。ping 命令向目标主机发送 ICMP 回显请求，目的 IP 地址就是主机 B 的 IP 地址。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "HTTP 协议是无状态的。",
+        "answer":  "正确",
+        "explanation":  "正确。HTTP 本身是无状态协议，服务器不保留请求之间的状态，Cookie/Session 用于补充状态管理。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "DNS 使用 TCP 协议进行域名解析。",
+        "answer":  "错误",
+        "explanation":  "错误。DNS 查询通常使用 UDP 53 端口，只有在区域传送或响应报文较大时才使用 TCP。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "路由器工作在数据链路层，主要用于连接不同的局域网，并实现数据帧的转发。",
+        "answer":  "错误",
+        "explanation":  "错误。路由器工作在网络层，转发 IP 分组；工作在数据链路层并转发帧的是网桥、交换机等设备。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "RIP 协议适用于大型网络。",
+        "answer":  "错误",
+        "explanation":  "错误。RIP 限制最大跳数为 15，只适合小型网络；大型网络通常使用 OSPF、BGP 等路由协议。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "TCP 属于传输层协议，UDP 属于网络层协议。",
+        "answer":  "错误",
+        "explanation":  "错误。TCP 和 UDP 都属于传输层协议，UDP 不是网络层协议。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "ICMP 的一个重要作用就是分组网间探测 PING，用来测试两个主机间的连通性。",
+        "answer":  "正确",
+        "explanation":  "正确。ICMP 的回显请求与回显应答用于 PING，可测试两台主机之间的连通性。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "ARP 协议将 IP 地址解析为 MAC 地址。",
+        "answer":  "正确",
+        "explanation":  "正确。ARP 根据 IP 地址查询目标 MAC 地址；RARP 则根据 MAC 地址查询 IP 地址。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "网桥工作在数据链路层。",
+        "answer":  "正确",
+        "explanation":  "正确。网桥根据 MAC 地址在数据链路层转发帧，属于数据链路层设备。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "集线器工作在物理层。",
+        "answer":  "正确",
+        "explanation":  "正确。集线器工作在物理层，只对信号进行整形、放大和广播转发。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "信道复用技术可以将多路信号复用到同一条传输线路上进行传输，而不会混淆，因此能将该传输线路的带宽成倍增加。",
+        "answer":  "错误",
+        "explanation":  "错误。信道复用可以让多路信号共享同一传输线路，提高线路利用率，但不会使线路的总带宽成倍增加。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "交换机是多接口的网桥。",
+        "answer":  "正确",
+        "explanation":  "正确。交换机可以看作多端口网桥，依据 MAC 地址表在数据链路层转发帧。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "交换机可以隔离广播风暴。",
+        "answer":  "错误",
+        "explanation":  "错误。交换机不隔离广播域，广播帧会被转发到同一 VLAN 内的其他端口；隔离广播需要使用 VLAN 或路由器。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "个人计算机接入 Internet 网的主要方式是 PPP 拨号接入方式。",
+        "answer":  "错误",
+        "explanation":  "错误。个人计算机接入 Internet 的主要方式已是以太网宽带、Wi-Fi 等，PPP 拨号不是当前主要接入方式。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "IP 地址 192.168.1.255 是一个广播地址，作为源地址使用。",
+        "answer":  "错误",
+        "explanation":  "错误。在 /24 默认掩码下，192.168.1.255 是广播地址，不能作为源 IP 地址使用。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "TCP 协议能够保证数据可靠、有序、不丢失的传输。",
+        "answer":  "正确",
+        "explanation":  "正确。TCP 通过确认、重传、排序和流量控制等机制，提供可靠、有序、不丢失的字节流传输。"
+    },
+    {
+        "type":  "judgment",
+        "stem":  "UDP 协议提供可靠的数据传输服务。",
+        "answer":  "错误",
+        "explanation":  "错误。UDP 是无连接、不可靠的传输层协议，不保证数据报按序到达或不丢失。"
     }
 ]
 };

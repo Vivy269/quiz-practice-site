@@ -28,7 +28,7 @@
   /** @type {Array<{stem:string, type?:string, options?:string[], answerIndex?:number, answers?:string[][], explanation?:string}>} */
   var bank = [];
   var activeBank = [];
-  var bankMeta = { source: '', updatedAt: 0 };
+  var bankMeta = { source: '', updatedAt: 0, presetId: '', presetVersion: 0 };
   var wrongbook = [];
   var practiceRecords = [];
   var storageIssueShown = false;
@@ -285,12 +285,19 @@
     var meta = readJSON(BANK_META_KEY, null);
     bankMeta = {
       source: meta && typeof meta.source === 'string' ? meta.source : '',
-      updatedAt: meta && typeof meta.updatedAt === 'number' ? meta.updatedAt : 0
+      updatedAt: meta && typeof meta.updatedAt === 'number' ? meta.updatedAt : 0,
+      presetId: meta && typeof meta.presetId === 'string' ? meta.presetId : '',
+      presetVersion: meta && typeof meta.presetVersion === 'number' ? meta.presetVersion : 0
     };
   }
 
-  function setBankMeta(source) {
-    bankMeta = { source: source || '', updatedAt: Date.now() };
+  function setBankMeta(source, presetId, presetVersion) {
+    bankMeta = {
+      source: source || '',
+      updatedAt: Date.now(),
+      presetId: typeof presetId === 'string' ? presetId : '',
+      presetVersion: typeof presetVersion === 'number' ? presetVersion : 0
+    };
     writeJSON(BANK_META_KEY, bankMeta);
   }
 
@@ -2369,7 +2376,7 @@
     }
     bank = result.questions;
     session = null;
-    setBankMeta(preset.name);
+    setBankMeta(preset.name, id, preset.version);
     saveBank();
     refreshSetup();
 
@@ -2396,7 +2403,7 @@
     var source = bankMeta.source || '';
     if (source.indexOf('软件工程') < 0) return;
     bank = [];
-    bankMeta = { source: '', updatedAt: 0 };
+    bankMeta = { source: '', updatedAt: 0, presetId: '', presetVersion: 0 };
     try {
       window.localStorage.removeItem(STORAGE_KEY);
       window.localStorage.removeItem(BANK_META_KEY);
@@ -2409,9 +2416,19 @@
 
   function autoLoadPreset() {
     try {
-      if (bank.length) return;
+      var preset = getPreset('network');
+      if (!preset) return;
+      if (bank.length) {
+        var presetVersion = typeof preset.version === 'number' ? preset.version : 0;
+        var storedVersion = typeof bankMeta.presetVersion === 'number' ? bankMeta.presetVersion : 0;
+        var isNetworkBank = bankMeta.presetId === 'network' ||
+          (!bankMeta.presetId && bankMeta.source === preset.name);
+        if (isNetworkBank && presetVersion > storedVersion) {
+          loadPreset('network');
+        }
+        return;
+      }
       if (window.localStorage.getItem(PRESET_AUTOLOAD_KEY)) return;
-      if (!getPreset('network')) return;
       window.localStorage.setItem(PRESET_AUTOLOAD_KEY, '1');
       loadPreset('network');
     } catch (error) {
@@ -2433,7 +2450,7 @@
     } catch (error) {
       reportStorageIssue('清除题库', error);
     }
-    bankMeta = { source: '', updatedAt: 0 };
+    bankMeta = { source: '', updatedAt: 0, presetId: '', presetVersion: 0 };
     refreshSetup();
     renderImport({ tone: 'warn', message: '题库已清空。可重新导入或载入示例题库。' });
     toast('题库已清空', 'ok');
