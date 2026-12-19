@@ -2419,12 +2419,21 @@
       var preset = getPreset('network');
       if (!preset) return;
       if (bank.length) {
-        var presetVersion = typeof preset.version === 'number' ? preset.version : 0;
         var storedVersion = typeof bankMeta.presetVersion === 'number' ? bankMeta.presetVersion : 0;
-        var isNetworkBank = bankMeta.presetId === 'network' ||
-          (!bankMeta.presetId && bankMeta.source === preset.name);
-        if (isNetworkBank && presetVersion > storedVersion) {
-          loadPreset('network');
+        var upgradeId = bankMeta.presetId;
+        if (!upgradeId && bankMeta.source) {
+          // 兼容早期没有 presetId 的记录：按题库名称匹配内置题库
+          var presets = window.QUIZ_PRESETS || {};
+          var ids = Object.keys(presets);
+          for (var i = 0; i < ids.length; i++) {
+            var candidate = getPreset(ids[i]);
+            if (candidate && candidate.name === bankMeta.source) { upgradeId = ids[i]; break; }
+          }
+        }
+        var currentPreset = upgradeId ? getPreset(upgradeId) : null;
+        var currentVersion = currentPreset && typeof currentPreset.version === 'number' ? currentPreset.version : 0;
+        if (currentPreset && currentVersion > storedVersion) {
+          loadPreset(upgradeId);
         }
         return;
       }

@@ -2,6 +2,7 @@
 window.QUIZ_PRESETS = window.QUIZ_PRESETS || {};
 window.QUIZ_PRESETS['algorithms'] = {
   name: '《算法设计与分析习题题库》',
+  version: 2,
   description: '选择题 25 道 + 程序填空题 10 道',
   questions: [
     {
@@ -18,27 +19,27 @@ window.QUIZ_PRESETS['algorithms'] = {
     },
     {
         "type":  "choice",
-        "stem":  "函数 T(n)=5n³+100n² 用 O 记号可表示为（　）。",
+        "stem":  "实现最大子段和利用的较好算法是（　）。",
         "options":  [
-                        "O(n²)",
-                        "O(n³)",
-                        "O(1)",
-                        "(n)"
+                        "分治策略",
+                        "动态规划法",
+                        "贪心法",
+                        "回溯法"
                     ],
         "answerIndex":  1,
-        "explanation":  "最高阶项是 5n³，O 记号忽略常数系数和低阶项，因此 T(n)=5n³+100n² 可表示为 O(n³)。"
+        "explanation":  "最大子段和问题具有最优子结构，用动态规划可在 O(n) 时间内求出最大子段和；分治策略需要 O(nlogn)，比动态规划慢，因此较好的是动态规划法。"
     },
     {
         "type":  "choice",
-        "stem":  "函数 T(n)=5n³+100n²+1 用 O 记号可表示为（　）。",
+        "stem":  "哈夫曼编码的贪心算法所需的计算时间为（　）。",
         "options":  [
-                        "O(n²)",
-                        "O(n³)",
-                        "O(1)",
-                        "(n)"
+                        "O(n2ⁿ)",
+                        "O(nlogn)",
+                        "O(2ⁿ)",
+                        "O(n)"
                     ],
         "answerIndex":  1,
-        "explanation":  "n³ 是增长最快的项，低阶项 100n² 和常数 1 不影响渐近上界，所以 T(n)=O(n³)。"
+        "explanation":  "哈夫曼算法每次从森林中选出权值最小的两棵树合并，用最小堆或优先队列实现时每次选取为 O(logn)，n 个字符共需 O(nlogn) 时间。"
     },
     {
         "type":  "choice",
