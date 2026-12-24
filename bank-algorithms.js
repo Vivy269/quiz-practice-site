@@ -2,7 +2,7 @@
 window.QUIZ_PRESETS = window.QUIZ_PRESETS || {};
 window.QUIZ_PRESETS['algorithms'] = {
   name: '《算法设计与分析习题题库》',
-  version: 2,
+  version: 3,
   description: '选择题 25 道 + 程序填空题 10 道',
   questions: [
     {
@@ -372,10 +372,10 @@ window.QUIZ_PRESETS['algorithms'] = {
     },
     {
         "type":  "fill",
-        "stem":  "利用分治策略求数组 a[] 中的最大和最小元素的算法。写出缺失的代码。\nfloat a[n];\nmaxmin(int i, int j, float \u0026fmax, float \u0026fmin)\n{ int mid;\n  float lmax, lmin, rmax, rmin;\n  if(i=j)\n  { fmax=a[i];\n    fmin=a[i];\n  }\n  else if(i=j-1)\n    if(a[i]\u003ca[j])\n    { fmax=a[j]; ____;\n    }\n    else { fmax=a[i]; fmin=a[j]; }\n  else\n  { mid=(i+j)/2;\n    maxmin(i,mid,lmax,lmin);\n    ____;\n    if(lmax\u003ermax) fmax=lmax;\n    else fmax=rmax;\n    if(____) fmin=rmin;\n    else fmin=lmin;\n  }\n}",
+        "stem":  "利用分治策略求数组 a[] 中的最大和最小元素的算法。写出缺失的代码。\nfloat a[n];\nmaxmin(int i, int j, float \u0026fmax, float \u0026fmin)\n{ int mid;\n  float lmax, lmin, rmax, rmin;\n  if(i==j)\n  { fmax=a[i];\n    fmin=a[i];\n  }\n  else if(i==j-1)\n    if(a[i]\u003ca[j])\n    { fmax=a[j]; ____;\n    }\n    else { fmax=a[i]; fmin=a[j]; }\n  else\n  { mid=(i+j)/2;\n    maxmin(i,mid,lmax,lmin);\n    ____;\n    if(lmax\u003ermax) fmax=lmax;\n    else fmax=rmax;\n    if(____) fmin=rmin;\n    else fmin=lmin;\n  }\n}",
         "blanks":  [
                        [
-                           "fmin=a[j]"
+                           "fmin=a[i]"
                        ],
                        [
                            "maxmin(mid+1,j,rmax,rmin)"
@@ -384,7 +384,7 @@ window.QUIZ_PRESETS['algorithms'] = {
                            "lmin\u003ermin"
                        ]
                    ],
-        "explanation":  "当 a[i]\u003ca[j] 时最大值取 a[j]、最小值应取 a[i]，故第一空应为 fmin=a[i]；题库参考答案写作 fmin=a[j]，与分支条件不符。"
+        "explanation":  "当 a[i]\u003ca[j] 时，最大值为 a[j]、最小值为 a[i]，故第一空填 fmin=a[i]；第二空递归求右半段 maxmin(mid+1,j,rmax,rmin)；合并时最小值取 lmin、rmin 中较小者，故第三空填 lmin\u003ermin。"
     },
     {
         "type":  "fill",
@@ -394,13 +394,16 @@ window.QUIZ_PRESETS['algorithms'] = {
                            "t=y2 mod 10"
                        ],
                        [
-                           "p[t]=1"
+                           "p[t]==1",
+                           "p[t]",
+                           "1==p[t]"
                        ],
                        [
-                           "k=9"
+                           "k==9",
+                           "9==k"
                        ]
                    ],
-        "explanation":  "第一空 t=y2 mod 10 取出当前末位；第二空 p[t]=1 表示该数字尚未出现；第三空判断 9 位是否互不相同，应填 k==9（题库记作 k=9）。"
+        "explanation":  "第一空 t=y2 mod 10 取出 y1 的当前末位；p 数组初始全为 1，第二空判断该数字是否尚未出现，应填 p[t]==1（也可写 p[t]）；每出现一个新数字就把 k 加 1 并将 p[t] 置 0，第三空判断 9 位是否全部互不相同，应填 k==9。"
     },
     {
         "type":  "fill",
@@ -436,7 +439,7 @@ window.QUIZ_PRESETS['algorithms'] = {
     },
     {
         "type":  "fill",
-        "stem":  "利用分治策略求残缺棋盘问题的算法。请写出第（1）-（3）个空缺失的代码。\nint amount=0,Board[100][100];\nCover(int tr, int tc, int dr, int dc, int size)\n// tr 子棋盘左上角方格所在行，tc 子棋盘左上角方格所在列\n// dr 残缺方格所在行，dc 残缺方格所在列，size 棋盘的行数或列数\n{ int s,t;\n  if(size\u003c2) ____;\n  amount=amount+1;  t=amount;  s=size/2;\n  if(dr\u003ctr+s and ____) // 残缺方格在左上棋盘\n  { Cover(tr,tc,dr,dc,s);\n    Board[tr+s-1][tc+s]=t;\n    ____;\n    Board[tr+s][tc+s]=t;\n    Cover(tr,tc+s,tr+s-1,tc+s,s);\n    Cover(tr+s,tc,tr+s,____,s);\n    Cover(tr+s,tc+s,tr+s,tc+s,s);\n  }\n  ……\n}\n（参考答案未给出第(1)空 return，且第三项对应代码中的第(5)空）",
+        "stem":  "利用分治策略求残缺棋盘问题的算法。请写出代码中四处空白处的缺失代码。\nint amount=0,Board[100][100];\nCover(int tr, int tc, int dr, int dc, int size)\n// tr 子棋盘左上角方格所在行，tc 子棋盘左上角方格所在列\n// dr 残缺方格所在行，dc 残缺方格所在列，size 棋盘的行数或列数\n{ int s,t;\n  if(size\u003c2) ____;\n  amount=amount+1;  t=amount;  s=size/2;\n  if(dr\u003ctr+s and ____) // 残缺方格在左上棋盘\n  { Cover(tr,tc,dr,dc,s);\n    Board[tr+s-1][tc+s]=t;\n    ____;\n    Board[tr+s][tc+s]=t;\n    Cover(tr,tc+s,tr+s-1,tc+s,s);\n    Cover(tr+s,tc,tr+s,____,s);\n    Cover(tr+s,tc+s,tr+s,tc+s,s);\n  }\n  ……\n}",
         "blanks":  [
                        [
                            "return"
@@ -451,7 +454,7 @@ window.QUIZ_PRESETS['algorithms'] = {
                            "tc+s-1"
                        ]
                    ],
-        "explanation":  "size\u003c2 时已无残缺格可覆盖，直接 return；判断残缺格在左上子棋盘需 dr\u003ctr+s 且 dc\u003ctc+s；再用 L 型骨牌覆盖另外三个子棋盘的角格。"
+        "explanation":  "size\u003c2 时棋盘只剩一个方格，已无残缺格可覆盖，直接 return；判断残缺格位于左上子棋盘需 dr\u003ctr+s 且 dc\u003ctc+s；第 3 空在中央放置 L 型骨牌，填 Board[tr+s][tc+s-1]=t；递归覆盖左下子棋盘时，其残缺格列坐标为 tc+s-1。"
     }
 ]
 };
