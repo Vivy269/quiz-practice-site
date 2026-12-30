@@ -1,15 +1,13 @@
 /* 题库练习 · 离线缓存（可选 PWA 增强，不依赖 CDN） */
-var CACHE_NAME = 'quiz-practice-v20';
+var CACHE_NAME = 'quiz-practice-v21';
 var CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
-  './bank-network.js',
   './bank-linux.js',
   './bank-database.js',
   './bank-os.js',
-  './bank-algorithms.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png'

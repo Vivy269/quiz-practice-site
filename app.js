@@ -13,8 +13,12 @@
   var RECORDS_KEY = 'quiz-practice.records.v1';
   var PROGRESS_KEY = 'quiz-practice.progress.v1';
   var MODE_KEY = 'quiz-practice.mode.v1';
-  var PRESET_AUTOLOAD_KEY = 'quiz-practice.preset.network.v1';
-  var RETIRED_PRESET_AUTOLOAD_KEY = 'quiz-practice.preset.software-engineering.v1';
+  var PRESET_AUTOLOAD_KEY = 'quiz-practice.preset.autoload.v1';
+  var LEGACY_PRESET_AUTOLOAD_KEYS = [
+    'quiz-practice.preset.network.v1',
+    'quiz-practice.preset.software-engineering.v1'
+  ];
+  var DEFAULT_PRESET_ID = 'linux';
   var MAX_RECORDS = 30;
   var LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   var MAX_FILE_BYTES = 5 * 1024 * 1024;
@@ -2398,25 +2402,97 @@
     return true;
   }
 
+  function isRetiredPresetSource(source, presetId) {
+    var id = String(presetId || '');
+    var name = String(source || '');
+    if (id === 'network' || id === 'algorithms' || id === 'software-engineering') return true;
+    return name.indexOf('计算机网络') >= 0 ||
+      name.indexOf('算法设计与分析') >= 0 ||
+      name.indexOf('算法与设计') >= 0 ||
+      name.indexOf('软件工程') >= 0;
+  }
+
   function purgeRetiredPresetBank() {
-    // 软件工程题库已从本页移除：若此前自动载入的仍是它，清空后改载计算机网络题库
-    var source = bankMeta.source || '';
-    if (source.indexOf('软件工程') < 0) return;
-    bank = [];
-    bankMeta = { source: '', updatedAt: 0, presetId: '', presetVersion: 0 };
+    // 算法、网络与更早的软件工程题库已移除：清理对应本地数据，其余题库保持不动。
+    var retiredBank = isRetiredPresetSource(bankMeta.source, bankMeta.presetId);
+    var retiredStems = [];
+    function readCleanupJSON(key) {
+      var raw = window.localStorage.getItem(key);
+      if (!raw) return null;
+      try {
+        return JSON.parse(raw);
+      } catch (error) {
+        return null;
+      }
+    }
     try {
-      window.localStorage.removeItem(STORAGE_KEY);
-      window.localStorage.removeItem(BANK_META_KEY);
-      window.localStorage.removeItem(PRESET_AUTOLOAD_KEY);
-      window.localStorage.removeItem(RETIRED_PRESET_AUTOLOAD_KEY);
+      var hadLegacyMarker = false;
+      LEGACY_PRESET_AUTOLOAD_KEYS.forEach(function (key) {
+        if (window.localStorage.getItem(key)) hadLegacyMarker = true;
+        window.localStorage.removeItem(key);
+      });
+
+      if (retiredBank) {
+        bank = [];
+        bankMeta = { source: '', updatedAt: 0, presetId: '', presetVersion: 0 };
+        window.localStorage.removeItem(STORAGE_KEY);
+        window.localStorage.removeItem(BANK_META_KEY);
+      }
+
+      var wrongList = readCleanupJSON(WRONGBOOK_KEY);
+      if (Array.isArray(wrongList)) {
+        var keptWrong = wrongList.filter(function (entry) {
+          if (entry && isRetiredPresetSource(entry.source, '')) {
+            if (typeof entry.stem === 'string') retiredStems.push(entry.stem);
+            return false;
+          }
+          return true;
+        });
+        if (keptWrong.length !== wrongList.length) {
+          window.localStorage.setItem(WRONGBOOK_KEY, JSON.stringify(keptWrong));
+        }
+      }
+
+      var progress = readCleanupJSON(PROGRESS_KEY);
+      if (progress) {
+        var fromRetiredWrongbook = typeof progress.source === 'string' &&
+          progress.source.indexOf('错题重做') === 0 && Array.isArray(progress.questions) &&
+          progress.questions.some(function (question) {
+            return question && retiredStems.indexOf(question.stem) >= 0;
+          });
+        if (isRetiredPresetSource(progress.source, '') || fromRetiredWrongbook) {
+          window.localStorage.removeItem(PROGRESS_KEY);
+        }
+      }
+
+      var records = readCleanupJSON(RECORDS_KEY);
+      if (Array.isArray(records)) {
+        var keptRecords = records.filter(function (record) {
+          return !(record && isRetiredPresetSource(record.source, ''));
+        });
+        if (keptRecords.length !== records.length) {
+          window.localStorage.setItem(RECORDS_KEY, JSON.stringify(keptRecords));
+        }
+      }
+
+      if (retiredBank) {
+        window.localStorage.removeItem(PRESET_AUTOLOAD_KEY);
+      } else if (bank.length) {
+        if (!window.localStorage.getItem(PRESET_AUTOLOAD_KEY)) {
+          window.localStorage.setItem(PRESET_AUTOLOAD_KEY, '1');
+        }
+      } else if (hadLegacyMarker) {
+        // 旧版本中用户主动清空过题库时，不因迁移再次自动载入
+        window.localStorage.setItem(PRESET_AUTOLOAD_KEY, '1');
+      }
     } catch (error) {
-      reportStorageIssue('清除软件工程题库', error);
+      reportStorageIssue('清理已移除题库', error);
     }
   }
 
   function autoLoadPreset() {
     try {
-      var preset = getPreset('network');
+      var preset = getPreset(DEFAULT_PRESET_ID);
       if (!preset) return;
       if (bank.length) {
         var storedVersion = typeof bankMeta.presetVersion === 'number' ? bankMeta.presetVersion : 0;
@@ -2439,7 +2515,7 @@
       }
       if (window.localStorage.getItem(PRESET_AUTOLOAD_KEY)) return;
       window.localStorage.setItem(PRESET_AUTOLOAD_KEY, '1');
-      loadPreset('network');
+      loadPreset(DEFAULT_PRESET_ID);
     } catch (error) {
       console.warn('自动载入内置题库失败：', error);
     }
@@ -2935,9 +3011,6 @@
     });
 
     $('#btn-sample').addEventListener('click', loadSample);
-    $('#btn-preset-network').addEventListener('click', function () {
-      loadPreset('network');
-    });
     $('#btn-preset-linux').addEventListener('click', function () {
       loadPreset('linux');
     });
@@ -2946,9 +3019,6 @@
     });
     $('#btn-preset-os').addEventListener('click', function () {
       loadPreset('os');
-    });
-    $('#btn-preset-algo').addEventListener('click', function () {
-      loadPreset('algorithms');
     });
     $('#btn-clear-bank').addEventListener('click', clearBank);
 
